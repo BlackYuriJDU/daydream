@@ -125,6 +125,8 @@ def test_compatible_cli_vectors_resolve_coherent_configuration(
         _parse_args(["--help-all"])
     help_out = capsys.readouterr().out
     assert "--verbose" in help_out and "--log" not in help_out
+    assert "without a shell" in help_out
+    assert "the PR's base" in help_out
 
 
 def _cfg(monkeypatch: pytest.MonkeyPatch, args: list[str]) -> RunConfig:

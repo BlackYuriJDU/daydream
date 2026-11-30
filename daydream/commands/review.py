@@ -93,7 +93,8 @@ def _build_main_parser(*, full_help: bool = False) -> argparse.ArgumentParser:
     parser.add_argument(
         "--base",
         metavar="BASE",
-        help="Base ref to compare against (default: PR base if any, else origin/HEAD).",
+        help="Base ref to compare against (default: the PR's base when --branch is given, "
+             "otherwise the repository's default branch).",
     )
 
     # Modifiers
@@ -112,8 +113,9 @@ def _build_main_parser(*, full_help: bool = False) -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--test-command",
-        help="Canonical shell test command run host-side as a real subprocess "
-             "(issue #726); its exit status is the pass/fail signal. Also "
+        help="Test command run host-side as a real subprocess, split into "
+             "arguments without a shell (issue #726); its exit status is the "
+             "pass/fail signal. Also "
              "settable via the test_command key in .daydream.toml or "
              "[tool.daydream] in pyproject.toml. Missing or invalid commands "
              "stop actionable fix runs with configuration guidance before "

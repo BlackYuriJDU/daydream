@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Corrected the `--test-command` and `--base` help text to describe how the command is
+  executed and how the base is resolved ([#1989](https://github.com/existential-birds/daydream/issues/1989)).
+
 ## [0.39.0] - 2026-11-29
 
 ### Added
